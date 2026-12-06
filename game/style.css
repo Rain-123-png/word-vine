@@ -1,0 +1,87 @@
+/* Word Vine: a night-garden look — deep green, cream letters, gold suns. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: radial-gradient(1200px 700px at 30% 0%, #1d4028 0%, #0e2417 60%, #081a10 100%);
+  color: #f5efdc;
+  min-height: 100vh;
+}
+#app { max-width: 1180px; margin: 0 auto; padding: 18px 22px 30px; }
+header h1 { margin: 0; font-size: 44px; letter-spacing: 1px; }
+.tagline { margin: 2px 0 14px; font-size: 19px; color: #cfe3b8; font-style: italic; }
+
+main { display: grid; grid-template-columns: 440px 1fr; gap: 26px; align-items: start; }
+#garden {
+  background: rgba(0, 0, 0, 0.25);
+  border: 2px solid #2c6e3f; border-radius: 16px; padding: 8px;
+}
+#vine { width: 100%; height: auto; display: block; }
+.vine-word { font-family: Georgia, serif; font-size: 21px; fill: #d9eec4; letter-spacing: 1px; }
+.vine-word.newest { fill: #ffe27a; font-weight: bold; font-size: 24px; }
+
+#panel h2 { margin: 4px 0 10px; font-size: 24px; color: #cfe3b8; }
+#tiles { display: flex; gap: 7px; flex-wrap: wrap; min-height: 62px; }
+.tile {
+  width: 52px; height: 58px; display: grid; place-items: center;
+  background: #f5efdc; color: #17351f; border-radius: 9px;
+  font-size: 32px; font-weight: bold; box-shadow: 0 3px 0 #b8a86a;
+}
+#grow-form { display: flex; gap: 10px; margin-top: 16px; }
+#word-input {
+  flex: 1; font-size: 24px; padding: 12px 14px; border-radius: 10px;
+  border: 2px solid #57b368; background: #0a1c10; color: #f5efdc;
+  font-family: Georgia, serif; letter-spacing: 2px; text-transform: uppercase;
+}
+#word-input:focus { outline: 3px solid #ffd34d; }
+button {
+  font-family: Georgia, serif; font-size: 20px; font-weight: bold;
+  background: #57b368; color: #0e2417; border: none; border-radius: 10px;
+  padding: 12px 20px; cursor: pointer; box-shadow: 0 3px 0 #2c6e3f;
+}
+button:hover { background: #6fc781; }
+button:active { transform: translateY(2px); box-shadow: none; }
+.feedback { font-size: 21px; min-height: 30px; margin: 14px 0 6px; }
+.feedback.good { color: #a5e075; }
+.feedback.bad { color: #ff9d8a; }
+.feedback.info { color: #ffe27a; }
+
+.hud { display: flex; gap: 14px; margin-top: 10px; }
+.hud-cell {
+  background: rgba(0, 0, 0, 0.3); border: 1px solid #2c6e3f; border-radius: 12px;
+  padding: 10px 16px; min-width: 130px;
+}
+.hud-label { display: block; font-size: 14px; color: #cfe3b8; text-transform: uppercase; letter-spacing: 1px; }
+.hud-cell strong { font-size: 24px; }
+#hud-suns { font-size: 17px; letter-spacing: 3px; color: #ffd34d; }
+.vine-word.long { font-size: 16px; }
+.vine-word.newest.long { font-size: 18px; }
+.blooms-line { font-size: 18px; color: #ffb7cd; }
+.panel-buttons { display: flex; gap: 10px; margin: 8px 0 16px; }
+.panel-buttons button { background: #2c6e3f; color: #f5efdc; font-size: 17px; box-shadow: 0 3px 0 #17351f; }
+#rules-strip {
+  border-left: 5px solid #ffd34d; background: rgba(0, 0, 0, 0.3);
+  padding: 12px 16px; font-size: 18px; line-height: 1.45; border-radius: 0 10px 10px 0;
+}
+
+.screen {
+  position: fixed; inset: 0; background: rgba(4, 12, 7, 0.78);
+  display: grid; place-items: center; z-index: 10; padding: 18px;
+}
+.screen.hidden { display: none; }
+.card {
+  background: #12331e; border: 2px solid #57b368; border-radius: 18px;
+  max-width: 760px; width: 100%; padding: 28px 36px; box-shadow: 0 18px 60px rgba(0,0,0,0.6);
+}
+.card h2 { margin-top: 0; font-size: 32px; }
+.card .big { font-size: 21px; line-height: 1.5; }
+.card ol { font-size: 19px; line-height: 1.55; padding-left: 24px; }
+.card li { margin-bottom: 7px; }
+.controls { font-size: 17px; color: #cfe3b8; }
+.card button { font-size: 22px; margin-top: 8px; }
+.end-chain { font-size: 23px; line-height: 1.6; color: #ffe27a; }
+.end-score { font-size: 30px; font-weight: bold; }
+
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; }
+}

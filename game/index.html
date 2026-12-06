@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Vine — the growing-word game</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>🌿 Word Vine</h1>
+    <p class="tagline">the growing-word game — every word hides the last one inside it</p>
+  </header>
+
+  <main>
+    <section id="garden">
+      <svg id="vine" viewBox="0 0 420 560" role="img" aria-label="Your vine"></svg>
+    </section>
+
+    <section id="panel">
+      <h2>Your word</h2>
+      <div id="tiles"></div>
+
+      <form id="grow-form">
+        <input id="word-input" type="text" autocomplete="off" autocapitalize="off"
+               spellcheck="false" placeholder="type the next word…" aria-label="Type the next word">
+        <button id="grow-btn" type="submit">Grow 🌿</button>
+      </form>
+      <p id="feedback" class="feedback info"></p>
+
+      <div class="hud">
+        <div class="hud-cell"><span class="hud-label">Score</span><strong id="hud-score">0</strong></div>
+        <div class="hud-cell"><span class="hud-label">Suns left</span><strong id="hud-suns"></strong></div>
+        <div class="hud-cell"><span class="hud-label">Hints</span><strong><span id="hud-hints">3</span> left</strong></div>
+      </div>
+      <p class="blooms-line">🌸 Blooms: <span id="hud-blooms">none yet</span></p>
+
+      <div class="panel-buttons">
+        <button id="hint-btn" type="button">💡 Hint (−5 pts)</button>
+        <button id="new-btn" type="button">🌱 New vine</button>
+      </div>
+
+      <aside id="rules-strip">
+        <strong>The one rule:</strong> your new word must hide the old word inside it,
+        letters in order, with exactly <strong>one extra letter</strong>.
+        TEA → TEA<strong>M</strong> ✓ — the M is the one extra letter.
+      </aside>
+    </section>
+  </main>
+
+  <div id="screen-howto" class="screen">
+    <div class="card">
+      <h2>🌿 How to play Word Vine</h2>
+      <p class="big">You start with a tiny <strong>3-letter seed</strong>. Grow it into the
+      longest word you can before your <strong>10 suns</strong> run out.</p>
+      <ol>
+        <li><strong>Hide the old word inside the new one.</strong> Its letters must appear
+          in order, with exactly <strong>one extra letter</strong> tucked anywhere.</li>
+        <li><strong>Watch it work:</strong> TEA → TEA<strong>M</strong> → <strong>S</strong>TEAM →
+          ST<strong>R</strong>EAM → STREAM<strong>S</strong> — every word hides the one before it.</li>
+        <li><strong>Score</strong> the length of every word you grow. Real dictionary words only.</li>
+        <li><strong>Bloom bonuses:</strong> reach 8 letters 🌸 +15 · 10 letters +25 · 12 letters +40 · 13 letters +60.</li>
+        <li><strong>Stuck?</strong> A 💡 hint (−5 pts, 3 a game) names a letter that fits.</li>
+      </ol>
+      <p class="controls">⌨️ Type a word and press <strong>Enter</strong> to grow it.
+      Buttons work with the mouse too. Press <strong>N</strong> for a new vine.</p>
+      <button id="start-btn" type="button">Start growing 🌱</button>
+    </div>
+  </div>
+
+  <div id="screen-end" class="screen hidden">
+    <div class="card">
+      <h2 id="end-title">🌸 Your vine in full</h2>
+      <p id="end-chain" class="end-chain"></p>
+      <p id="end-score" class="end-score"></p>
+      <p id="end-note" class="controls"></p>
+      <button id="again-btn" type="button">Grow another vine 🌱</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
